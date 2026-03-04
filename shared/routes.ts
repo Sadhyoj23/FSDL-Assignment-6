@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertVehicleSchema, insertAppointmentSchema, vehicles, appointments } from './schema';
+import { insertVehicleSchema, insertAppointmentSchema, vehicleSchema, appointmentSchema } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -20,14 +20,14 @@ export const api = {
       method: 'GET' as const,
       path: '/api/vehicles' as const,
       responses: {
-        200: z.array(z.custom<typeof vehicles.$inferSelect>()),
+        200: z.array(vehicleSchema),
       },
     },
     get: {
       method: 'GET' as const,
       path: '/api/vehicles/:id' as const,
       responses: {
-        200: z.custom<typeof vehicles.$inferSelect>(),
+        200: vehicleSchema,
         404: errorSchemas.notFound,
       },
     },
@@ -36,7 +36,7 @@ export const api = {
       path: '/api/vehicles' as const,
       input: insertVehicleSchema,
       responses: {
-        201: z.custom<typeof vehicles.$inferSelect>(),
+        201: vehicleSchema,
         400: errorSchemas.validation,
       },
     },
@@ -47,7 +47,7 @@ export const api = {
       path: '/api/appointments' as const,
       input: insertAppointmentSchema,
       responses: {
-        201: z.custom<typeof appointments.$inferSelect>(),
+        201: appointmentSchema,
         400: errorSchemas.validation,
       },
     },
@@ -55,7 +55,7 @@ export const api = {
       method: 'GET' as const,
       path: '/api/appointments' as const,
       responses: {
-        200: z.array(z.custom<typeof appointments.$inferSelect>()),
+        200: z.array(appointmentSchema),
       },
     }
   }

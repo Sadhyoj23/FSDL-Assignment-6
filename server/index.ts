@@ -2,6 +2,8 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { connectMongoDB } from "./mongo";
+import { useInMemoryStorage } from "./storage";
 
 const app = express();
 const httpServer = createServer(app);
@@ -60,6 +62,14 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  const mongoConnected = await connectMongoDB();
+  if (mongoConnected) {
+    log("MongoDB connected", "database");
+  } else {
+    useInMemoryStorage();
+    log("Using in-memory storage", "database");
+  }
+
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
@@ -85,19 +95,30 @@ app.use((req, res, next) => {
     await setupVite(httpServer, app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
+  const startingPort = parseInt(process.env.PORT || "5000", 10);
+
+  const startListening = (port: number) => {
+    httpServer.once("error", (error: NodeJS.ErrnoException) => {
+      if (error.code === "EADDRINUSE") {
+        const nextPort = port + 1;
+        log(`port ${port} is in use, trying ${nextPort}`);
+        startListening(nextPort);
+        return;
+      }
+
+      throw error;
+    });
+
+    httpServer.listen(
+      {
+        port,
+        host: "0.0.0.0",
+      },
+      () => {
+        log(`serving on port ${port}`);
+      },
+    );
+  };
+
+  startListening(startingPort);
 })();

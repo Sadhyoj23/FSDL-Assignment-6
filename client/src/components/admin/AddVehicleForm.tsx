@@ -28,7 +28,7 @@ export function AddVehicleForm({ onSuccess }: { onSuccess?: () => void }) {
   });
 
   const onSubmit = (data: FormData) => {
-    createVehicle(data, {
+    createVehicle({ ...data, imageUrl: data.imageUrl ?? "" }, {
       onSuccess: () => {
         reset();
         onSuccess?.();

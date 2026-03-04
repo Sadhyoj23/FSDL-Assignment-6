@@ -74,21 +74,21 @@ async function seedDatabase() {
   const existingVehicles = await storage.getVehicles();
   if (existingVehicles.length <= 3) {
     const additionalVehicles = [
-      { make: "BMW", model: "3 Series", year: 2021, price: 35000, mileage: 15000, condition: "Excellent", description: "Premium luxury sedan with low mileage.", imageUrl: "" },
-      { make: "Audi", model: "A4", year: 2020, price: 31000, mileage: 22000, condition: "Good", description: "Stylish and tech-packed Audi A4.", imageUrl: "" },
-      { make: "Mercedes-Benz", model: "C-Class", year: 2019, price: 29000, mileage: 35000, condition: "Excellent", description: "The gold standard of luxury sedans.", imageUrl: "" },
-      { make: "Tesla", model: "Model 3", year: 2022, price: 38000, mileage: 10000, condition: "Excellent", description: "Full electric performance and tech.", imageUrl: "" },
-      { make: "Ford", model: "Mustang", year: 2018, price: 25000, mileage: 48000, condition: "Good", description: "Iconic American muscle car.", imageUrl: "" },
-      { make: "Chevrolet", model: "Silverado", year: 2020, price: 32000, mileage: 28000, condition: "Excellent", description: "Powerful truck for work and play.", imageUrl: "" },
-      { make: "Jeep", model: "Wrangler", year: 2021, price: 36000, mileage: 12000, condition: "Excellent", description: "Off-road ready adventure vehicle.", imageUrl: "" },
-      { make: "Subaru", model: "Outback", year: 2019, price: 22000, mileage: 55000, condition: "Good", description: "Reliable family crossover for all terrains.", imageUrl: "" },
-      { make: "Mazda", model: "CX-5", year: 2020, price: 24500, mileage: 30000, condition: "Excellent", description: "Spirit of motion in a practical SUV.", imageUrl: "" },
-      { make: "Volkswagen", model: "Golf GTI", year: 2021, price: 28000, mileage: 18000, condition: "Excellent", description: "The original hot hatch.", imageUrl: "" },
-      { make: "Yamaha", model: "MT-07", year: 2022, price: 7800, mileage: 2000, condition: "Excellent", description: "Agile and powerful naked bike.", imageUrl: "" },
-      { make: "Kawasaki", model: "Ninja 400", year: 2021, price: 5200, mileage: 4500, condition: "Excellent", description: "Perfect entry-level sport bike.", imageUrl: "" },
-      { make: "Ducati", model: "Monster", year: 2019, price: 9500, mileage: 8000, condition: "Good", description: "Italian style and performance.", imageUrl: "" },
-      { make: "Triumph", model: "Bonneville T100", year: 2020, price: 10500, mileage: 3000, condition: "Excellent", description: "Modern classic with timeless appeal.", imageUrl: "" },
-      { make: "Suzuki", model: "Hayabusa", year: 2022, price: 17000, mileage: 1500, condition: "Excellent", description: "Ultimate performance machine.", imageUrl: "" }
+      { make: "BMW", model: "3 Series", year: 2021, price: 35000, mileage: 15000, condition: "Excellent", description: "Premium luxury sedan with low mileage.", imageUrl: "/cars/bmw3.png" },
+      { make: "Audi", model: "A4", year: 2020, price: 31000, mileage: 22000, condition: "Good", description: "Stylish and tech-packed Audi A4.", imageUrl: "/cars/audia4.png" },
+      { make: "Mercedes-Benz", model: "C-Class", year: 2019, price: 29000, mileage: 35000, condition: "Excellent", description: "The gold standard of luxury sedans.", imageUrl: "/cars/mercedesc.png" },
+      { make: "Tesla", model: "Model 3", year: 2022, price: 38000, mileage: 10000, condition: "Excellent", description: "Full electric performance and tech.", imageUrl: "/cars/tesla3.png" },
+      { make: "Ford", model: "Mustang", year: 2018, price: 25000, mileage: 48000, condition: "Good", description: "Iconic American muscle car.", imageUrl: "/cars/mustang.png" },
+      { make: "Chevrolet", model: "Silverado", year: 2020, price: 32000, mileage: 28000, condition: "Excellent", description: "Powerful truck for work and play.", imageUrl: "/cars/silverado.png" },
+      { make: "Jeep", model: "Wrangler", year: 2021, price: 36000, mileage: 12000, condition: "Excellent", description: "Off-road ready adventure vehicle.", imageUrl: "/cars/wrangler.png" },
+      { make: "Subaru", model: "Outback", year: 2019, price: 22000, mileage: 55000, condition: "Good", description: "Reliable family crossover for all terrains.", imageUrl: "/cars/subaru.png" },
+      { make: "Mazda", model: "CX-5", year: 2020, price: 24500, mileage: 30000, condition: "Excellent", description: "Spirit of motion in a practical SUV.", imageUrl: "/cars/mazda.png" },
+      { make: "Volkswagen", model: "Golf GTI", year: 2021, price: 28000, mileage: 18000, condition: "Excellent", description: "The original hot hatch.", imageUrl: "/cars/golfgti.png" },
+      { make: "Yamaha", model: "MT-07", year: 2022, price: 7800, mileage: 2000, condition: "Excellent", description: "Agile and powerful bike.", imageUrl: "/bikes/mt07.png" },
+      { make: "Kawasaki", model: "Ninja 400", year: 2021, price: 5200, mileage: 4500, condition: "Excellent", description: "Perfect entry-level sport bike.", imageUrl: "/bikes/ninja400.png" },
+      { make: "Ducati", model: "Monster", year: 2019, price: 9500, mileage: 8000, condition: "Good", description: "Italian style and performance.", imageUrl: "/bikes/duacti.png" },
+      { make: "Triumph", model: "Bonneville T100", year: 2020, price: 10500, mileage: 3000, condition: "Excellent", description: "Modern classic with timeless appeal.", imageUrl: "/bikes/triumph.png" },
+      { make: "Suzuki", model: "Hayabusa", year: 2022, price: 17000, mileage: 1500, condition: "Excellent", description: "Ultimate performance machine.", imageUrl: "/bikes/hyabusa.png" }
     ];
 
     for (const vehicle of additionalVehicles) {
