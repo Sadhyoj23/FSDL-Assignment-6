@@ -7,8 +7,8 @@ import { VehicleCard } from "@/components/vehicles/VehicleCard";
 export default function Home() {
   const { data: vehicles, isLoading } = useVehicles();
   
-  // Show 3 newest vehicles
-  const featured = vehicles?.slice(0, 3) || [];
+  // Show all vehicles instead of just 3
+  const featured = vehicles || [];
 
   return (
     <div className="min-h-screen">
@@ -98,33 +98,27 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <h2 className="text-4xl font-display font-bold mb-4">Latest Arrivals</h2>
-              <p className="text-muted-foreground text-lg">Fresh inventory, ready for the road.</p>
+              <h2 className="text-4xl font-display font-bold mb-4">Our Full Collection</h2>
+              <p className="text-muted-foreground text-lg">Explore every machine in our premium stable.</p>
             </div>
             <Link href="/catalog" className="hidden sm:flex items-center gap-2 text-primary font-bold hover:text-blue-400 transition-colors">
-              View All <ArrowRight className="w-5 h-5" />
+              Advanced Filter <Search className="w-5 h-5" />
             </Link>
           </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[1, 2, 3].map(i => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3, 4, 5, 6].map(i => (
                 <div key={i} className="h-96 rounded-2xl bg-white/5 animate-pulse" />
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featured.map(vehicle => (
                 <VehicleCard key={vehicle.id} vehicle={vehicle} />
               ))}
             </div>
           )}
-          
-          <div className="mt-8 sm:hidden">
-            <Link href="/catalog" className="w-full py-4 rounded-xl border border-white/10 flex items-center justify-center gap-2 font-bold hover:bg-white/5">
-              View All Inventory
-            </Link>
-          </div>
         </div>
       </section>
     </div>
