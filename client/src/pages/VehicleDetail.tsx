@@ -51,7 +51,7 @@ export default function VehicleDetail() {
                 </div>
               )}
               <img 
-                src={vehicle.imageUrl} 
+                src={vehicle.imageUrl || "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"} 
                 alt={`${vehicle.make} ${vehicle.model}`}
                 className="w-full h-auto object-cover aspect-video"
               />

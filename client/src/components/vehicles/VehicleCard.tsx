@@ -17,7 +17,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity" />
         <img 
-          src={vehicle.imageUrl} 
+          src={vehicle.imageUrl || "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"} 
           alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`} 
           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
         />

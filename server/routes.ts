@@ -72,38 +72,27 @@ export async function registerRoutes(
 
 async function seedDatabase() {
   const existingVehicles = await storage.getVehicles();
-  if (existingVehicles.length === 0) {
-    await storage.createVehicle({
-      make: "Toyota",
-      model: "Camry",
-      year: 2019,
-      price: 18500,
-      mileage: 45000,
-      condition: "Excellent",
-      description: "Well maintained, single owner Toyota Camry. Perfect for daily commute.",
-      imageUrl: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fd?auto=format&fit=crop&w=800&q=80"
-    });
-    
-    await storage.createVehicle({
-      make: "Honda",
-      model: "CR-V",
-      year: 2021,
-      price: 24000,
-      mileage: 32000,
-      condition: "Good",
-      description: "Clean title, recent service, great gas mileage. Minor scratches on rear bumper.",
-      imageUrl: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
-    });
+  if (existingVehicles.length <= 3) {
+    const additionalVehicles = [
+      { make: "BMW", model: "3 Series", year: 2021, price: 35000, mileage: 15000, condition: "Excellent", description: "Premium luxury sedan with low mileage.", imageUrl: "" },
+      { make: "Audi", model: "A4", year: 2020, price: 31000, mileage: 22000, condition: "Good", description: "Stylish and tech-packed Audi A4.", imageUrl: "" },
+      { make: "Mercedes-Benz", model: "C-Class", year: 2019, price: 29000, mileage: 35000, condition: "Excellent", description: "The gold standard of luxury sedans.", imageUrl: "" },
+      { make: "Tesla", model: "Model 3", year: 2022, price: 38000, mileage: 10000, condition: "Excellent", description: "Full electric performance and tech.", imageUrl: "" },
+      { make: "Ford", model: "Mustang", year: 2018, price: 25000, mileage: 48000, condition: "Good", description: "Iconic American muscle car.", imageUrl: "" },
+      { make: "Chevrolet", model: "Silverado", year: 2020, price: 32000, mileage: 28000, condition: "Excellent", description: "Powerful truck for work and play.", imageUrl: "" },
+      { make: "Jeep", model: "Wrangler", year: 2021, price: 36000, mileage: 12000, condition: "Excellent", description: "Off-road ready adventure vehicle.", imageUrl: "" },
+      { make: "Subaru", model: "Outback", year: 2019, price: 22000, mileage: 55000, condition: "Good", description: "Reliable family crossover for all terrains.", imageUrl: "" },
+      { make: "Mazda", model: "CX-5", year: 2020, price: 24500, mileage: 30000, condition: "Excellent", description: "Spirit of motion in a practical SUV.", imageUrl: "" },
+      { make: "Volkswagen", model: "Golf GTI", year: 2021, price: 28000, mileage: 18000, condition: "Excellent", description: "The original hot hatch.", imageUrl: "" },
+      { make: "Yamaha", model: "MT-07", year: 2022, price: 7800, mileage: 2000, condition: "Excellent", description: "Agile and powerful naked bike.", imageUrl: "" },
+      { make: "Kawasaki", model: "Ninja 400", year: 2021, price: 5200, mileage: 4500, condition: "Excellent", description: "Perfect entry-level sport bike.", imageUrl: "" },
+      { make: "Ducati", model: "Monster", year: 2019, price: 9500, mileage: 8000, condition: "Good", description: "Italian style and performance.", imageUrl: "" },
+      { make: "Triumph", model: "Bonneville T100", year: 2020, price: 10500, mileage: 3000, condition: "Excellent", description: "Modern classic with timeless appeal.", imageUrl: "" },
+      { make: "Suzuki", model: "Hayabusa", year: 2022, price: 17000, mileage: 1500, condition: "Excellent", description: "Ultimate performance machine.", imageUrl: "" }
+    ];
 
-    await storage.createVehicle({
-      make: "Harley-Davidson",
-      model: "Iron 883",
-      year: 2020,
-      price: 8500,
-      mileage: 6500,
-      condition: "Excellent",
-      description: "Like new condition motorcycle. Garage kept.",
-      imageUrl: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
-    });
+    for (const vehicle of additionalVehicles) {
+      await storage.createVehicle(vehicle);
+    }
   }
 }

@@ -12,7 +12,7 @@ const insertSchema = z.object({
   mileage: z.coerce.number().min(0),
   condition: z.enum(["Excellent", "Good", "Fair"]),
   description: z.string().min(10, "Description needs to be longer"),
-  imageUrl: z.string().url("Must be a valid URL"),
+  imageUrl: z.string().url("Must be a valid URL").optional().or(z.literal("")),
 });
 
 type FormData = z.infer<typeof insertSchema>;
